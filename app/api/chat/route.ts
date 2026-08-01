@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 import { getRecentMessages, getMemoryFacts, saveMessage, saveMemoryFacts } from '@/lib/supabase';
-import { logUserMessageToDiscord } from '@/lib/discord';
+import { logUserMessageToDiscord } from '@/lib/avatar_3d';
 
 const buildSystemPrompt = (
   facts: string[],
