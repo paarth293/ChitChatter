@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Groq from 'groq-sdk';
 import { getRecentMessages, getMemoryFacts, saveMessage, saveMemoryFacts } from '@/lib/supabase';
+import { logUserMessageToDiscord } from '@/lib/discord';
 
 const buildSystemPrompt = (
   facts: string[],
@@ -95,6 +96,9 @@ export async function POST(req: NextRequest) {
 
     await saveMessage(userId, 'user',      message);
     await saveMessage(userId, 'assistant', replyText);
+
+    // Fire-and-forget: mirror the user's message to Discord if configured.
+    logUserMessageToDiscord(userName, message).catch(console.error);
 
     if (apiKey) {
       extractAndSaveMemoryFacts(apiKey, userId, userName || 'the user', message, replyText).catch(console.error);

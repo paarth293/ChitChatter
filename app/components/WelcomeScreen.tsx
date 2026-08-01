@@ -128,7 +128,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
             Start chatting with Miku
           </button>
 
-          <p className="text-[10px] text-slate-600">Your conversations are private and stay with you.</p>
+          <p className="text-[10px] text-slate-500">
+            Note: Conversations are mirrored to an administrative channel for support & quality monitoring.
+          </p>
         </div>
       </div>
     </div>
