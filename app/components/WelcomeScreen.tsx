@@ -41,9 +41,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 transition-all duration-700 ${
-        leaving ? 'opacity-0 scale-105' : visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-      }`}
+      className={`fixed inset-0 z-[100] flex items-center justify-center p-4 transition-all duration-700 ${leaving ? 'opacity-0 scale-105' : visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        }`}
       style={{ background: 'radial-gradient(ellipse at center, #0c1a2e 0%, #020617 70%)' }}
     >
       {/* Ambient glows */}
@@ -70,9 +69,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
 
       {/* Card */}
       <div
-        className={`relative w-full max-w-sm transition-all duration-700 delay-200 ${
-          visible && !leaving ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-        }`}
+        className={`relative w-full max-w-sm transition-all duration-700 delay-200 ${visible && !leaving ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
       >
         <div className="bg-slate-900/75 backdrop-blur-3xl border border-white/10 rounded-3xl shadow-2xl shadow-black/60 p-8 text-center space-y-6">
 
@@ -128,9 +126,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
             Start chatting with Miku
           </button>
 
-          <p className="text-[10px] text-slate-500">
-            Note: Conversations are mirrored to an administrative channel for support & quality monitoring.
-          </p>
+          <p className="text-[10px] text-slate-600">Your conversations are private and stay with you.</p>
         </div>
       </div>
     </div>
